@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Next.js portfolio project with TypeScript, Tailwind CSS, Supabase Postgres and Vercel.
 
-First, run the development server:
+## Requirements
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- Node.js 22 LTS (20.9 or later is required by Next.js 16)
+- Docker Desktop for the local Supabase stack
+- npm
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install dependencies: `npm ci`
+2. Start Supabase: `npm run db:start`
+3. Copy `.env.example` to `.env.local` and set the local URL and publishable key printed by Supabase.
+4. Apply migrations and run database access tests: `npm run db:reset` then `npm run db:test`.
+5. Start the site: `npm run dev`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The home page is intentionally a placeholder until real portfolio material is supplied. See [docs/lifecycle.md](docs/lifecycle.md) for development, review, deployment and recovery procedures.
 
-## Learn More
+## Quality checks
 
-To learn more about Next.js, take a look at the following resources:
+Run `npm run check` before opening a pull request. It runs ESLint, TypeScript and a production build. Database migrations have a separate local test command (`npm run db:test`).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Supabase credentials
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Only the project URL and publishable key belong in `NEXT_PUBLIC_*` variables. Never put a Supabase secret/service-role key in the browser, a `NEXT_PUBLIC_*` variable, or a committed file. Production and Preview variables belong in Vercel project settings; local secrets belong in the ignored `.env.local` file.
