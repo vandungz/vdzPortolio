@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Nguyen Van Dung, portfolio revision",
+  title: "Nguyen Van Dung — Frontend Engineer",
   description:
-    "Frontend engineer in Da Nang. Selected products, freelance projects and company experience.",
+    "Frontend engineer in Da Nang, Vietnam. Selected work, process, experience, and contact details.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
